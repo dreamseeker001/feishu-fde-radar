@@ -11,10 +11,10 @@
 
 ## 重评已有记录
 
-仅在本人要求的重评范围内使用。数字和日期按实际快照替换。配置默认读取 config.json。默认仅进行只读核对和写入预览。
+仅在本人要求的重评范围内使用。数字和日期按实际快照替换。新版安装的配置保存在 ~/.site-radar/config.json。手动部署时用 --config 指向实际路径。默认仅进行只读核对和写入预览。
 
 ```sh
-python -B scripts/rescore.py ../private/raw.json YYYY-MM-DD --total 18 --config ../private/config.json
+python -B scripts/rescore.py ../private/raw.json YYYY-MM-DD --total 18 --config "~/.site-radar/config.json"
 ```
 
 检查预览中的轮次、版本、条数、未见和匹配数。已有重评授权、偏好与目标无误时，同一命令追加 `--apply`。只接受当天完整快照，不能根据旧输入覆盖更近的数据。执行前备份在用户目录 .site-radar/backups。只允许更新现有机会和生效版本。当前轮次的唯一已完成日志明确新增为 0 时，脚本还会纠正旧清单错误的“本轮新增”标记。遇到当前轮有真实新增且标记不一致时先对账。禁止用重评工具发消息。
@@ -28,7 +28,7 @@ python -B scripts/rescore.py ../private/raw.json YYYY-MM-DD --total 18 --config 
 2. 确认当前轮次与完成记录一致、无未决写入或并发实例，保存私有备份。令私有 config.ndjson 与 items.ndjson 含完整记录，用下面命令生成唯一的新计划文件。脚本只生成计划，不能用计划文件当作写表或送达成功的证据。
 
 ```sh
-python -B scripts/plan.py ../private/raw.json YYYY-MM-DD ../private/config.ndjson ../private/items.ndjson ../private/plan.json --total 18 --config ../private/config.json --scan
+python -B scripts/plan.py ../private/raw.json YYYY-MM-DD ../private/config.ndjson ../private/items.ndjson ../private/plan.json --total 18 --config "~/.site-radar/config.json" --scan
 ```
 
 3. 重读配置未变后，由宿主用 lark-cli base 按计划写入。仅 create_records 用 +record-batch-create，update_records 用 +record-batch-update，每批最多 200 行。提交前用 --dry-run。每个任务键只保留一行，无新增也要带上已见与未见的完整清单，首轮仅建立基线。切勿全表盲改轮次。写后回读核对 rows 的键集、数量、轮次与星级，失败保留备份和计划并停止。跨表写入不保证原子性，若中断，只能对照未完成计划恢复，不另开一轮。

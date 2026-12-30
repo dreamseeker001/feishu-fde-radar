@@ -38,7 +38,17 @@ class InstallTest(unittest.TestCase):
         )
 
     def run_install(self):
-        return self.run_script(self.repo / "scripts/install.py", "--skills-dir", self.root)
+        return self.run_script(self.repo / "scripts/install.py", "--skills-dir", self.root, "--files-only")
+
+    def test_default_starts_deployment_from_target_and_never_silently_uses_demo(self):
+        for offline in (False, True):
+            target = self.work / str(offline)
+            extra = ["--offline"] if offline else []
+            with patch.object(sys, "argv", ["install.py", "--skills-dir", str(target), *extra]), \
+                    patch("install.subprocess.call", return_value=1) as runner:
+                self.assertEqual(install.main(), 1)
+                script = "demo.py" if offline else "deploy.py"
+                runner.assert_called_once_with([sys.executable, "-B", str(target/"site-radar"/"scripts"/script)])
 
     def link_directory(self, path, destination):
         try:

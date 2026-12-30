@@ -87,7 +87,7 @@ def main():
     settings, = ndjson(args.config_rows)
     raw=read_json(args.raw)
     data=verified(raw,args.date,args.total)
-    profile=read_json(args.config).get("profile") if args.config.exists() else {}
+    profile=read_json(args.config.expanduser()).get("profile") if args.config.expanduser().exists() else {}
     result=make_plan(data,ndjson(args.opportunity_rows),settings,args.date,datetime.now(ZONE),
                      scan=args.scan,fallback=profile)
     with args.output.open("x",encoding="utf-8") as f: json.dump(result,f,ensure_ascii=False,indent=2)

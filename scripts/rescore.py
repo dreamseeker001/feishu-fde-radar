@@ -41,6 +41,8 @@ class Base:
         out=[]
         while True:
             page=self.basecall(table,"+record-list",["--format","json","--limit","200","--offset",str(len(out))])
+            require(all(isinstance(page.get(k),list) for k in ("fields","record_id_list","data")),
+                    "未收到完整的记录矩阵，不能当作空表")
             values=page.get("data") or []
             ids=page.get("record_id_list") or []
             require(len(ids)==len(values) and all(len(x)==len(page["fields"]) for x in values),"读取记录不完整")
@@ -97,7 +99,7 @@ def main():
     args=cli.parse_args()
     raw=read_json(args.raw)
     data=verified(raw,args.date,args.total)
-    private=read_json(args.config)
+    private=read_json(args.config.expanduser())
     client=Base(private["base"])
     cfg, rows, plan=evaluate(client,data,args.date,private.get("profile"))
     require(args.date==datetime.now(ZONE).date().isoformat() or not args.apply,"旧日期只做预览，请使用当天完整快照")

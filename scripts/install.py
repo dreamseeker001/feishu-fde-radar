@@ -1,8 +1,10 @@
-"""Install the public site-radar files offline, without merging an existing skill."""
+"""Install site-radar and start the personal Feishu deployment by default."""
 import argparse
 import os
 from pathlib import Path
 import stat
+import subprocess
+import sys
 
 
 SOURCE = Path(__file__).absolute().parents[1]
@@ -18,15 +20,20 @@ FILES = (
     "config.example.json",
     "references/panel.md",
     "references/runbook.md",
+    "references/source.md",
     "references/setup.md",
     "references/tables.json",
     "scripts/demo.py",
+    "scripts/baseline.py",
+    "scripts/deploy.py",
     "scripts/install.py",
     "scripts/plan.py",
     "scripts/prepare.py",
     "scripts/rescore.py",
     "scripts/scoring.py",
     "tests/test_install.py",
+    "tests/test_baseline.py",
+    "tests/test_deploy.py",
     "tests/test_logic.py",
     "tests/test_prepare.py",
     "panel_src/client/src/app.tsx",
@@ -102,16 +109,37 @@ def install(skills_dir):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="离线安装 site-radar，仅在新目录写入公开文件。")
+    parser = argparse.ArgumentParser(description="安装 site-radar 并启动飞书部署检查。")
     parser.add_argument("--skills-dir", required=True, help="宿主存放技能的根目录")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true", help="只体验虚构数据，不接入飞书")
+    mode.add_argument("--files-only", action="store_true", help="只复制程序，不启动后续步骤")
+    parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--total", type=int)
+    parser.add_argument("--apply", action="store_true", help="授权写入私人表和首轮")
+    parser.add_argument("--state-dir", type=Path)
+    parser.add_argument("--name", help="经本人确认的自定义个人表标题")
     args = parser.parse_args()
+    if (args.files_only or args.offline) and any((args.snapshot, args.total is not None, args.apply, args.state_dir, args.name)):
+        parser.error("仅复制或离线体验不能混用飞书参数。")
     try:
         target = install(args.skills_dir)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"安装未完成。{exc}\n")
-    print(f"已离线安装到 {target}")
-    print(f'运行示例请执行 python -B "{target / "scripts" / "demo.py"}"')
+    print(f"已复制技能文件到 {target}", flush=True)
+    if args.files_only:
+        return
+    if args.offline:
+        return subprocess.call([sys.executable, "-B", str(target / "scripts/demo.py")])
+    cmd = [sys.executable, "-B", str(target / "scripts/deploy.py")]
+    for flag, value in (("--snapshot", args.snapshot), ("--total", args.total),
+                        ("--state-dir", args.state_dir), ("--name", args.name)):
+        if value is not None:
+            cmd += [flag, str(value)]
+    if args.apply:
+        cmd.append("--apply")
+    return subprocess.call(cmd)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
