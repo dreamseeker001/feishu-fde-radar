@@ -1,5 +1,6 @@
 """Install site-radar and start the personal Feishu deployment by default."""
 import argparse
+import json
 import os
 from pathlib import Path
 import stat
@@ -8,6 +9,9 @@ import sys
 
 
 SOURCE = Path(__file__).absolute().parents[1]
+# Feishu Community strips binary assets from Skill downloads. Only the two
+# README illustrations may be absent. Preserve either one when included.
+OPTIONAL_IMAGES = ("docs/images/panel.png", "docs/images/preferences.png")
 # Never walk the checkout. It can also contain private config, exports and Git data.
 FILES = (
     "LICENSE",
@@ -15,8 +19,7 @@ FILES = (
     "SECURITY.md",
     "CHANGELOG.md",
     "docs/USER_GUIDE.md",
-    "docs/images/panel.png",
-    "docs/images/preferences.png",
+    *OPTIONAL_IMAGES,
     "config.example.json",
     "references/panel.md",
     "references/runbook.md",
@@ -28,6 +31,7 @@ FILES = (
     "scripts/deploy.py",
     "scripts/install.py",
     "scripts/plan.py",
+    "scripts/preflight.py",
     "scripts/prepare.py",
     "scripts/rescore.py",
     "scripts/scoring.py",
@@ -35,6 +39,7 @@ FILES = (
     "tests/test_baseline.py",
     "tests/test_deploy.py",
     "tests/test_logic.py",
+    "tests/test_preflight.py",
     "tests/test_prepare.py",
     "panel_src/client/src/app.tsx",
     "panel_src/client/src/api/radar.ts",
@@ -94,7 +99,15 @@ def install(skills_dir):
     target = root / "site-radar"
     # Validate the entire small bundle before writing anything. mkdir and xb
     # both reject existing names, including dangling links and concurrent installs.
-    files = [(name, source_bytes(SOURCE, name)) for name in FILES]
+    files = []
+    for name in FILES:
+        try:
+            data = source_bytes(SOURCE, name)
+        except FileNotFoundError:
+            if name not in OPTIONAL_IMAGES:
+                raise
+            continue
+        files.append((name, data))
     ensure_directory(root)
     try:
         target.mkdir(mode=0o700)
@@ -108,9 +121,39 @@ def install(skills_dir):
     return target
 
 
+def preflight(target, environment, state_dir):
+    # Check the installed copy. deploy.py verifies the actual user only once.
+    cmd = [sys.executable, "-B", str(target / "scripts/preflight.py"),
+           "--environment", environment]
+    if state_dir is not None:
+        cmd += ["--state-dir", str(state_dir)]
+    code = 1
+    try:
+        result = subprocess.run(cmd, capture_output=True, encoding="utf-8", timeout=30,
+                                env={**os.environ, "PYTHONUTF8": "1"})
+        code = result.returncode or 1
+        report = json.loads(result.stdout)
+        if not isinstance(report, dict) or report.get("status") not in ("compatible", "blocked"):
+            raise ValueError("无效的预检结果")
+        if result.returncode == 0 and report["status"] == "compatible":
+            return 0
+        if report["status"] != "blocked":
+            raise ValueError("预检未正常退出")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        # Do not relay raw process errors, which may include local paths.
+        report = {"status": "blocked", "environment": environment,
+                  "issues": ["未能完成运行环境检查，请在已安装目录中重新预检。"]}
+    print(json.dumps(report, ensure_ascii=False))
+    print("技能文件已复制，未启动飞书部署。请在已安装目录重跑 scripts/preflight.py，"
+          "通过后继续 scripts/deploy.py，无需重复安装。", file=sys.stderr)
+    return code
+
+
 def main():
     parser = argparse.ArgumentParser(description="安装 site-radar 并启动飞书部署检查。")
     parser.add_argument("--skills-dir", required=True, help="宿主存放技能的根目录")
+    parser.add_argument("--environment", choices=("local", "cloud"), default="local",
+                        help="仅标记当前运行环境，默认 local。不切换机器或启动云电脑。")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true", help="只体验虚构数据，不接入飞书")
     mode.add_argument("--files-only", action="store_true", help="只复制程序，不启动后续步骤")
@@ -126,6 +169,10 @@ def main():
         target = install(args.skills_dir)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"安装未完成。{exc}\n")
+    if not (args.files_only or args.offline):
+        status = preflight(target, args.environment, args.state_dir)
+        if status:
+            return status
     print(f"已复制技能文件到 {target}", flush=True)
     if args.files_only:
         return

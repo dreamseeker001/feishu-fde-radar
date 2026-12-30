@@ -1,20 +1,28 @@
 # FDE 机会雷达
 
-**给豆包工作发一个 ZIP，说「帮我安装」，从自己的飞书里看新任务。**
+**用豆包工作给飞书 FDE 市场任务查重、打星。新任务排在前面，已见任务留在清单里。**
 
-[下载 v1.3.0 安装包](https://github.com/dreamseeker001/feishu-fde-radar/releases/download/v1.3.0/site-radar-1.3.0.zip) · [使用手册](docs/USER_GUIDE.md) · [Agent 入口](SKILL.md) · [更新记录](CHANGELOG.md) · [仅限个人非商业使用](LICENSE)
+[下载 v1.3.1 安装包](https://github.com/dreamseeker001/feishu-fde-radar/releases/download/v1.3.1/site-radar-1.3.1.zip) · [使用手册](docs/USER_GUIDE.md) · [Agent 入口](SKILL.md) · [更新记录](CHANGELOG.md) · [仅限个人非商业使用](LICENSE)
 
 ## 第一次使用
 
-1. 下载上方的 `site-radar-1.3.0.zip`，把整个 ZIP 发给豆包工作，说 **帮我安装**。
+1. 下载上方的 `site-radar-1.3.1.zip`，把整个 ZIP 发给豆包工作，说 **帮我安装**。
 2. 按需完成飞书登录、本人授权和新表的隐私确认。豆包工作会按技能指引查找已有部署。首次使用时，取得获准的完整任务数据后建立个人多维表格，并把任务评分、写入、回读。
 3. 打开返回的 **机会清单** 查看星级和原因，打开 **个人配置** 调整偏好。第一次只建清单，不推送以前的任务。已有清单会被复用。
 
 **从 GitHub 安装**　支持读取仓库和运行脚本的 Agent 可以直接接收这一句。
 
-> 帮我安装 https://github.com/dreamseeker001/feishu-fde-radar ，按 v1.3.0 的 SKILL.md 执行。
+> 帮我安装 https://github.com/dreamseeker001/feishu-fde-radar ，按 v1.3.1 的 SKILL.md 执行。
 
 需要能运行 Python 3.9+ 和已授权 lark-cli 的环境，以及本人有权处理的任务来源。安装包不含其他人的账号、任务或登录凭据。来源不完整、缺少权限或服务需要确认时，助手应说明卡在哪一步，并在处理后继续。无需先跑示例或手填表 ID。
+
+社区下载包可能省去两张说明图片。v1.3.1 支持直接安装无图包，完整截图可在 [GitHub 图文手册](https://github.com/dreamseeker001/feishu-fde-radar/blob/v1.3.1/docs/USER_GUIDE.md) 查看。
+
+## 在豆包云电脑使用
+
+选择实际执行环境后，可先说「只检查雷达的运行环境，先别建表」。安装器也会检查 Python、必要文件、状态目录以及飞书 CLI 的身份核验能力。缺少条件时返回具体原因。详见 [云电脑安装与检查](docs/USER_GUIDE.md#豆包云电脑与本地环境检查)。
+
+早期云端测试中，扫码后读到 18 条任务，均已见。新版的跨会话安装、关机定时检查和真实新单送达仍待云端实测。默认不开启定时和推送。
 
 ## 装好以后看什么
 
@@ -34,7 +42,9 @@
 
 ## 只想看效果
 
-明确说 **只跑离线示例**，或在解压目录执行 `python -B scripts/demo.py`。示例不连飞书，不触碰真实任务。[三轮练习和对照结果](docs/USER_GUIDE.md#可选离线体验) 可随时查看。
+> 只跑离线示例，对比杭州和上海。第二轮哪条任务变了？再跑一遍还有几条新增？
+
+同一批虚构任务里，一条需要杭州到场。把到场城市改成上海后，第二轮模拟提醒候选从 1 条降到 0 条。原样复跑，两组新增都为 0。示例不连飞书，不动个人表。[查看命令和三轮结果](docs/USER_GUIDE.md#可选离线体验)。
 
 ## 个人偏好怎么改
 
