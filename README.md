@@ -2,21 +2,22 @@
 
 **用豆包工作给飞书 FDE 市场任务查重、打星。新任务排在前面，已见任务留在清单里。**
 
-[下载 v1.3.1 安装包](https://github.com/dreamseeker001/feishu-fde-radar/releases/download/v1.3.1/site-radar-1.3.1.zip) · [使用手册](docs/USER_GUIDE.md) · [Agent 入口](SKILL.md) · [更新记录](CHANGELOG.md) · [仅限个人非商业使用](LICENSE)
+[下载 v1.3.2 安装包](https://github.com/dreamseeker001/feishu-fde-radar/releases/download/v1.3.2/site-radar-1.3.2.zip) · [使用手册](docs/USER_GUIDE.md) · [Agent 入口](SKILL.md) · [更新记录](CHANGELOG.md) · [仅限个人非商业使用](LICENSE)
 
 ## 第一次使用
 
-1. 下载上方的 `site-radar-1.3.1.zip`，把整个 ZIP 发给豆包工作，说 **帮我安装**。
+1. 下载上方的 `site-radar-1.3.2.zip`，把整个 ZIP 发给豆包工作，说 **帮我安装**。
 2. 按需完成飞书登录、本人授权和新表的隐私确认。豆包工作会按技能指引查找已有部署。首次使用时，取得获准的完整任务数据后建立个人多维表格，并把任务评分、写入、回读。
 3. 打开返回的 **机会清单** 查看星级和原因，打开 **个人配置** 调整偏好。第一次只建清单，不推送以前的任务。已有清单会被复用。
+4. 清单核对好，豆包工作会按安装指引问你以后要不要每天查一次。可以选 **每天早上 9 点查，有达标新任务就发飞书提醒**、**每天 9 点只更新清单**、**先不开** 或 **自定义时间和频率**。前两项按北京时间执行，每次都消耗额度。没选就保持现状。重装时先核对已有任务，防止重复。
 
 **从 GitHub 安装**　支持读取仓库和运行脚本的 Agent 可以直接接收这一句。
 
-> 帮我安装 https://github.com/dreamseeker001/feishu-fde-radar ，按 v1.3.1 的 SKILL.md 执行。
+> 帮我安装 https://github.com/dreamseeker001/feishu-fde-radar ，按 v1.3.2 的 SKILL.md 执行。
 
 需要能运行 Python 3.9+ 和已授权 lark-cli 的环境，以及本人有权处理的任务来源。安装包不含其他人的账号、任务或登录凭据。来源不完整、缺少权限或服务需要确认时，助手应说明卡在哪一步，并在处理后继续。无需先跑示例或手填表 ID。
 
-社区下载包可能省去两张说明图片。v1.3.1 支持直接安装无图包，完整截图可在 [GitHub 图文手册](https://github.com/dreamseeker001/feishu-fde-radar/blob/v1.3.1/docs/USER_GUIDE.md) 查看。
+社区下载包可能省去两张说明图片。v1.3.2 支持直接安装无图包，完整截图可在 [GitHub 图文手册](https://github.com/dreamseeker001/feishu-fde-radar/blob/v1.3.2/docs/USER_GUIDE.md) 查看。
 
 ## 在豆包云电脑使用
 
@@ -66,7 +67,7 @@
 | 在飞书看清单和调整提醒 | [妙搭面板](references/panel.md) | 兼容的妙搭工程和本人的多维表格绑定。仓库提供源码补丁。 |
 | 定时检查并提醒本人 | [执行手册](references/runbook.md) | 支持调度和授权操作的宿主、可用额度、有效登录、数据访问许可和单独验证的发送通道 |
 
-安装不会启动定时任务。新检查由宿主根据计划执行写表和提醒，重评不发消息。当前版本没有内置市场采集服务。请分别核实输入是否完整、个人表是否更新、消息是否送达。
+定时检查由豆包工作在你选定方案并具备相应权限后设置。请核对下次运行时间。[暂停提醒](docs/USER_GUIDE.md#定时执行与本人提醒) 后检查仍会消耗额度，需要停查时请在豆包工作中暂停对应的自动任务。重评不发消息。当前版本没有内置市场采集服务。请分别核实输入是否完整、个人表是否更新、消息是否送达。
 
 ## 开发与反馈
 

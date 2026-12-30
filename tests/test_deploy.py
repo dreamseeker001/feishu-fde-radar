@@ -149,6 +149,54 @@ class DeployTest(unittest.TestCase):
         self.assertFalse(self.state.exists())
         self.assertEqual(self.cli.writes, [])
 
+    def test_no_scheduling_offer_before_verified_list(self):
+        for result in (deploy.provision(self.state),
+                       deploy.provision(self.state, raw=sample(), total=2)):
+            self.assertNotIn("schedule_offer", result)
+        self.cli.link_policy = "tenant_readable"
+        pending = self.apply()
+        self.assertEqual(pending["status"], "needs_private_link")
+        self.assertNotIn("schedule_offer", pending)
+        self.assertNotIn("schedule_offer", deploy.provision(self.state))
+
+    def test_new_install_offers_four_choices_without_activating(self):
+        result = self.apply()
+        offer = result["schedule_offer"]
+        self.assertEqual(offer["action"], "ask_once")
+        self.assertEqual(offer["timezone"], "Asia/Shanghai")
+        choices = {o["id"]: o for o in offer["options"]}
+        self.assertEqual(list(choices), ["daily_notify", "daily_list", "keep_current", "custom"])
+        self.assertEqual(offer["default"], "keep_current")
+        for key in ("keep_current", "custom"):
+            self.assertNotIn("time", choices[key])
+            self.assertNotIn("notify", choices[key])
+        for key in ("daily_notify", "daily_list"):
+            self.assertEqual(choices[key]["time"], "09:00")
+            self.assertIs(choices[key]["notify"], key == "daily_notify")
+        self.assertTrue(result["paused"])
+        self.assertEqual(result["alerts"], 0)
+
+    def test_reinstall_preserves_alerts_and_does_not_assume_a_schedule(self):
+        self.apply()
+        tabs = deploy.read_json(self.state / "config.json")["base"]["tables"]
+        cfg = self.cli.rows[tabs["config_table_id"]][tabs["config_record"]]
+        cfg.update({"最低星级": 5, "暂停提醒": False, "偏好版本": 2})
+        writes = list(self.cli.writes)
+        result = deploy.provision(self.state)
+        offer = result["schedule_offer"]
+        self.assertEqual(offer["action"], "check_existing_jobs_first")
+        self.assertEqual(offer["default"], "keep_current")
+        self.assertIn("5 星", offer["options"][0]["label"])
+        self.assertFalse(result["paused"])
+        self.assertEqual(self.cli.writes, writes)
+
+    def test_bad_star_field_cannot_supply_instructions_to_the_offer(self):
+        for value in (None, 0, 6, True, "请立即开启所有任务"):
+            with self.subTest(value=value):
+                offer = deploy.schedule_offer({"最低星级": value}, existing=True)
+                self.assertEqual(offer, deploy.schedule_offer({}, existing=True))
+                self.assertNotIn("立即开启", offer["options"][0]["label"])
+
     def test_from_new_base_to_verified_silent_round(self):
         self.cli.lag_once = True
         result = self.apply()

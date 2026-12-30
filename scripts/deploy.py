@@ -224,6 +224,27 @@ def stats(client, cfg):
     return {"status": "existing", "round": n, "rows": len(rows), "paused": cfg["暂停提醒"]}
 
 
+def schedule_offer(cfg, *, existing):
+    """Describe the host's next question. Never infer a job from a table or cron example."""
+    stars = cfg.get("最低星级")
+    threshold = f"{stars} 星及以上" if type(stars) is int and 1 <= stars <= 5 else "达到个人门槛的"
+    return {
+        "action": "check_existing_jobs_first" if existing else "ask_once",
+        "default": "keep_current",
+        "timezone": "Asia/Shanghai",
+        "options": [
+            {"id": "daily_notify", "time": "09:00", "notify": True,
+             "label": f"每天早上 9 点查，有符合条件的{threshold}新任务就发飞书提醒我"},
+            {"id": "daily_list", "time": "09:00", "notify": False,
+             "label": "每天早上 9 点只更新清单，不发消息"},
+            {"id": "keep_current", "label": "保留现状，不新建定时任务" if existing
+             else "先不开，我想看的时候再查"},
+            {"id": "custom", "label": "自己选时间、频率和要不要提醒"},
+        ],
+        "note": "按北京时间执行，每次检查会消耗豆包工作额度。未选择就保留现状。",
+    }
+
+
 def validate_input(raw, total, owner):
     if raw is None:
         require(total is None, "存在总数但未指定快照")
@@ -310,7 +331,8 @@ def provision(state_dir, name=TITLE, raw=None, total=None, apply=False):
         summary = stats(client, cfg)
         if apply and not previous:
             save(path, config)
-        return {**summary, **links, "new_round": False}
+        return {**summary, **links, "new_round": False,
+                "schedule_offer": schedule_offer(cfg, existing=True)}
     if not raw:
         return {"status": "needs_snapshot", "writes": 0}
     if apply:
@@ -321,7 +343,8 @@ def provision(state_dir, name=TITLE, raw=None, total=None, apply=False):
     summary = seed(client, raw, raw["captured"], total, state_dir, apply=apply)
     if not apply:
         return {"status": "preview", **summary}
-    return {"status": "initialized", **summary, **links, "paused": True}
+    return {"status": "initialized", **summary, **links, "paused": True,
+            "schedule_offer": schedule_offer(cfg, existing=False)}
 
 
 def main():
