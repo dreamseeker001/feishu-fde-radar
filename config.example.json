@@ -1,0 +1,25 @@
+{
+  "site": {
+    "name": "FDE 任务市场",
+    "url": "https://bytedance.feishu.link/app/app_17gu258rydm/market",
+    "login_required": true,
+    "extract": "仅在被允许时读取本人可见的四类清单与详情，按 references/runbook.md 校验完整性。"
+  },
+  "schedule": { "cron": "0 9 * * *", "timezone": "Asia/Shanghai" },
+  "profile": { "keywords": [], "exclude": [], "min_score": 4 },
+  "recipient": { "type": "self" },
+  "base": {
+    "name": "FDE 机会雷达 · 个人版",
+    "app_token": "",
+    "tables": {
+      "opportunity": "机会清单",
+      "run_log": "运行记录",
+      "config": "个人配置",
+      "config_record": "",
+      "opportunity_table_id": "",
+      "run_log_table_id": "",
+      "config_table_id": "",
+      "reminder_table_id": ""
+    }
+  }
+}

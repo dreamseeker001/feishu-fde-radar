@@ -1,0 +1,539 @@
+{
+  "个人配置": [
+    {
+      "name": "安装标记",
+      "type": "text"
+    },
+    {
+      "name": "交付时间偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "不限"
+        },
+        {
+          "name": "一周内"
+        },
+        {
+          "name": "两周内"
+        },
+        {
+          "name": "一个月内"
+        },
+        {
+          "name": "三个月内"
+        }
+      ]
+    },
+    {
+      "name": "偏好版本",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "发单人偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "官方"
+        },
+        {
+          "name": "老板"
+        },
+        {
+          "name": "伙伴"
+        },
+        {
+          "name": "个人"
+        }
+      ]
+    },
+    {
+      "name": "地点偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "远程"
+        },
+        {
+          "name": "杭州"
+        },
+        {
+          "name": "上海"
+        },
+        {
+          "name": "北京"
+        },
+        {
+          "name": "沈阳"
+        },
+        {
+          "name": "南通"
+        },
+        {
+          "name": "大连"
+        },
+        {
+          "name": "合肥"
+        },
+        {
+          "name": "广州"
+        },
+        {
+          "name": "线上聊"
+        }
+      ]
+    },
+    {
+      "name": "开始时间偏好",
+      "type": "text"
+    },
+    {
+      "name": "归属",
+      "type": "text"
+    },
+    {
+      "name": "当前轮次",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "报酬偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "积分"
+        },
+        {
+          "name": "悬赏"
+        },
+        {
+          "name": "自行结算"
+        },
+        {
+          "name": "现金"
+        }
+      ]
+    },
+    {
+      "name": "星级权重",
+      "type": "text"
+    },
+    {
+      "name": "是否提醒已截止",
+      "type": "checkbox"
+    },
+    {
+      "name": "暂停提醒",
+      "type": "checkbox"
+    },
+    {
+      "name": "最低星级",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "来源偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "老板"
+        },
+        {
+          "name": "官方"
+        },
+        {
+          "name": "伙伴"
+        },
+        {
+          "name": "个人"
+        }
+      ]
+    },
+    {
+      "name": "清晰度下限",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "版本",
+      "type": "text"
+    },
+    {
+      "name": "生效版本",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "白名单关键词",
+      "type": "text"
+    },
+    {
+      "name": "类型偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "场景定制"
+        },
+        {
+          "name": "陪跑辅导"
+        },
+        {
+          "name": "共建"
+        },
+        {
+          "name": "分享"
+        },
+        {
+          "name": "评测"
+        },
+        {
+          "name": "其他"
+        }
+      ]
+    },
+    {
+      "name": "行业偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "互联网与软件"
+        },
+        {
+          "name": "教育培训"
+        },
+        {
+          "name": "企业服务"
+        },
+        {
+          "name": "消费零售"
+        },
+        {
+          "name": "制造"
+        },
+        {
+          "name": "其他"
+        }
+      ]
+    },
+    {
+      "name": "规模偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "半天"
+        },
+        {
+          "name": "1-2 天"
+        },
+        {
+          "name": "3-5 天"
+        },
+        {
+          "name": "更长"
+        }
+      ]
+    },
+    {
+      "name": "部署状态",
+      "type": "text"
+    },
+    {
+      "name": "门槛偏好",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "name": "认证 FDE 起"
+        },
+        {
+          "name": "伙伴&字节员工不可参与"
+        },
+        {
+          "name": "L1"
+        },
+        {
+          "name": "L2"
+        },
+        {
+          "name": "其他"
+        }
+      ]
+    },
+    {
+      "name": "黑名单关键词",
+      "type": "text"
+    }
+  ],
+  "机会清单": [
+    {
+      "name": "任务键",
+      "type": "text"
+    },
+    {
+      "name": "交付时间",
+      "type": "text"
+    },
+    {
+      "name": "任务子类",
+      "type": "text"
+    },
+    {
+      "name": "原链接",
+      "type": "text"
+    },
+    {
+      "name": "发单人",
+      "type": "text"
+    },
+    {
+      "name": "发布时间",
+      "type": "text"
+    },
+    {
+      "name": "名额",
+      "type": "text"
+    },
+    {
+      "name": "地点",
+      "type": "text"
+    },
+    {
+      "name": "已提醒",
+      "type": "checkbox"
+    },
+    {
+      "name": "开始时间",
+      "type": "text"
+    },
+    {
+      "name": "待提醒",
+      "type": "checkbox"
+    },
+    {
+      "name": "截止时间",
+      "type": "text"
+    },
+    {
+      "name": "报名状态",
+      "type": "text"
+    },
+    {
+      "name": "报酬",
+      "type": "text"
+    },
+    {
+      "name": "推荐理由",
+      "type": "text"
+    },
+    {
+      "name": "摘要",
+      "type": "text"
+    },
+    {
+      "name": "星级",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "本轮新增",
+      "type": "checkbox"
+    },
+    {
+      "name": "来源",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "老板"
+        },
+        {
+          "name": "官方"
+        },
+        {
+          "name": "伙伴"
+        },
+        {
+          "name": "个人"
+        }
+      ]
+    },
+    {
+      "name": "标题",
+      "type": "text"
+    },
+    {
+      "name": "注意事项",
+      "type": "text"
+    },
+    {
+      "name": "清晰度",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "类型",
+      "type": "text"
+    },
+    {
+      "name": "行业",
+      "type": "text"
+    },
+    {
+      "name": "规模",
+      "type": "select",
+      "multiple": false,
+      "options": [
+        {
+          "name": "半天"
+        },
+        {
+          "name": "1-2 天"
+        },
+        {
+          "name": "3-5 天"
+        },
+        {
+          "name": "更长"
+        }
+      ]
+    },
+    {
+      "name": "资格符合",
+      "type": "checkbox"
+    },
+    {
+      "name": "轮次",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "门槛",
+      "type": "text"
+    }
+  ],
+  "运行记录": [
+    {
+      "name": "运行编号",
+      "type": "text"
+    },
+    {
+      "name": "偏好版本",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "匹配数",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "合并数",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "失败原因",
+      "type": "text"
+    },
+    {
+      "name": "完成时间",
+      "type": "datetime"
+    },
+    {
+      "name": "开始时间",
+      "type": "datetime"
+    },
+    {
+      "name": "提醒结果",
+      "type": "text"
+    },
+    {
+      "name": "新增数",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    },
+    {
+      "name": "状态",
+      "type": "text"
+    },
+    {
+      "name": "轮次",
+      "type": "number",
+      "style": {
+        "type": "plain",
+        "precision": 0
+      }
+    }
+  ],
+  "提醒": [
+    {
+      "name": "批次号",
+      "type": "text"
+    },
+    {
+      "name": "模式",
+      "type": "text"
+    },
+    {
+      "name": "状态",
+      "type": "text"
+    },
+    {
+      "name": "发送时间",
+      "type": "text"
+    },
+    {
+      "name": "正文",
+      "type": "text"
+    },
+    {
+      "name": "回执",
+      "type": "text"
+    }
+  ]
+}
